@@ -1,0 +1,21 @@
+[Unit]
+Description=Vehicle Licensing API Server
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+Type=simple
+User=aimable
+Group=aimable
+WorkingDirectory=/home/aimable/API/API_to_CLMS_Vehicles
+ExecStart=/usr/bin/Rscript start_server.r
+Restart=always
+RestartSec=10
+Environment=HOME=/home/aimable
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=R_LIBS_USER=/home/aimable/R/x86_64-pc-linux-gnu-library/4.0
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
