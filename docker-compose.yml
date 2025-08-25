@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DB_HOST=mysql
+      - DB_USER=root
+      - DB_PASSWORD=password
+      - DB_NAME=vehicle_licensing
+      - DB_PORT=3306
+    depends_on:
+      - mysql
+    restart: unless-stopped
+    networks:
+      - vehicle_network
+
+  mysql:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+      - MYSQL_DATABASE=vehicle_licensing
+      - MYSQL_USER=api_user
+      - MYSQL_PASSWORD=api_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./setup_database.sql:/docker-entrypoint-initdb.d/setup.sql
+    restart: unless-stopped
+    networks:
+      - vehicle_network
+
+volumes:
+  mysql_data:
+
+networks:
+  vehicle_network:
+    driver: bridge
